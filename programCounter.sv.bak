@@ -1,0 +1,41 @@
+module programCounter(clk, in, out);
+	input logic clk;
+	input logic [63:0] in;
+	output logic [63:0] out;
+	logic [63:0] outi;
+	
+	register64 register(.q(out), .d(in), .clk, .enable(1));
+	
+endmodule
+
+module PCBranch(BrAddr26, address, UncondBranch, BrTaken, clk);
+	input logic [25:0] BrAddr26;
+	input logic [18:0] condAddr19;
+	input logic clk;
+	output logic [63:0] address;
+	logic [63:0] PCout;
+	logic [63:0] brAddr64, condAddr64, branchOut;
+	logic [63:0] PCin = 64'd0;
+	
+	
+	
+	programCounter PC(.clk, .in(PCin), .out(PCout));
+	
+	chip64 adder(.inA(PCout), .inB(64'd4), .out(addfour), .cntrl(3'b010), .cout1(1'bZ), .cout0(1'bZ));
+	chip64 adder1(.inA(PCout), .inB(branchOut), .out(branching), .cntrl(3'b010), .cout1(1'bZ), .cout0(1'bZ));
+	
+	assign brAddr64 = {38{BrAddr26[25]}, brAddr26};
+	assign condAddr64 = {45{condAddr19[18]}, condAddr19};
+	
+	mux2_164bit sel0(.out(branchOut), .i0(condAddr64), .i1(brAddr64), .sel(uncondBranch));
+	mux2_164bit sel1(.out(PCin), .i0(addfour), .i1(branching), .sel(BrTaken));
+endmodule
+
+module PCBranch_tb();
+	logic [25:0] BrAddr26;
+	logic [18:0] condAddr19;
+	logic clk;
+	logic [63:0] address;
+	
+	initial begin
+		

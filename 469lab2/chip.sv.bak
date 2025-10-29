@@ -1,0 +1,16 @@
+module chip(inA, inB, cntrl, out, cout);
+	input logic inA, inB;
+	input logic [2:0] cntrl;
+	output logic out;
+	logic b, addorsub, bitor, bitand, bitxor;
+	
+	
+	xor xor0(b, inB, cntrl[0]);
+	fullAdder fA(.in({inA, b}), .sum(addorsub), .sel(cntrl[0]), .cout);
+	and bA(bitand, inA, inB);
+	xor bX(bitxor, inA, inB);
+	or bO(bitor, inA, inB);
+	
+	
+	mux8_1 opsel(.in({0, bitxor, bitor, bitand, addorsub, addorsub, inB}), .sel(cntrl), .out);
+endmodule

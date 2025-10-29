@@ -1,0 +1,20 @@
+module mux4_1(sel, i0, i1, i2, i3, out);
+	input logic [1:0] sel; input logic i0, i1, i2, i3;
+	output logic out;
+	logic a, b;
+	
+	
+	mux2_1 mux1 (.out(a), .i0, .i1, .sel(sel[0]));
+	mux2_1 mux2 (.out(b), .i0(i2), .i1(i3), .sel(sel[0]));
+	mux2_1 mux3	(.out, .i0(a), .i1(b), .sel(sel[1]));
+	
+endmodule
+
+module mux4_1_tb();
+	logic [1:0] sel;
+	logic i0, i1, i2, i3, out;
+
+	mux4_1 dut(.*);
+	
+	
+

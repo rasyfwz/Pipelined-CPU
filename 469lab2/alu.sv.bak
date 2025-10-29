@@ -1,0 +1,44 @@
+module alu(A, B, cntrl, result, negative, zero, overflow, carry_out);
+	input logic [63:0] A, B;
+	input logic [2:0] cntrl;
+	output logic zero, overflow, negative, carry_out;
+	output logic [63:0] result;
+	
+	chip64 alu(.inA(A), .inB(B), .cntrl, .out(result), .cout(carry_out));
+	
+module zeroflag(result, flag);
+	input logic [63:0] result
+	output logic flag;
+	logic [15:0] norout;
+	logic [3:0] andout;
+	
+	
+	genvar i;
+	generate
+		for (i=0; i<16; i++) begin : eachNor
+			nor nr(norout[i], result[i], result[i+1], result[i], result[i+1]);
+		end
+	endgenerate
+	
+	generate
+		for (i=0; i<4; i++) begin : eachAnd
+			and a(andout[i], norout[i], norout[i+1], norout[i+2], norout[i+3]);
+		end
+	endgenerate
+	
+	and a2(flag, andout[0], andout[1]);
+endmodule
+
+module zeroflag_tb();
+	logic [63:0] result;
+	logic flag;
+	
+	zeroflag dut(.*);
+	
+	initial begin
+		result = 64'b0; #10;
+		result = 64'b165; #10;
+	end
+endmodule
+
+		

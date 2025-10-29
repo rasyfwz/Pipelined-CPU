@@ -1,0 +1,23 @@
+module registerfile(readreg1, readreg2, writereg, writedata, readdata1, readdata2, regwrite, clk);
+	input logic [4:0] readreg1, readreg2, writereg;
+	input logic [63:0] writedata;
+	input logic regwrite, clk;
+	output logic [63:0] readdata1, readdata2;
+	logic [31:0][63:0] regout;
+	logic [63:0][31:0] muxin;
+	logic [31:0]selectReg;
+	
+	genvar i;
+	
+	generate
+		for(i=0; i<30; i++) begin : eachRegister
+			register64 register (.q(regout[i]), .d(writedata), .clk, .enable(selectReg[i]));
+		end
+	endgenerate
+	
+	assign regout[31] = 0;
+	transpose bits(.in(regout), .out(muxin));
+	decoder5_32(.in(writereg), .enable(regwrite), .out(selectReg));
+	bigmux mux1(.in(regout), .sel(readreg1), .out(readdata1));
+	bigmux mux2(.in(regout), .sel(readreg2), .out(readdata2));
+endmodule

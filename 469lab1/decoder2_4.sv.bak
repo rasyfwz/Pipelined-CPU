@@ -1,0 +1,24 @@
+module decoder2_4(in, enable, out);
+	input logic [1:0] in; input logic enable;
+	output logic [3:0] out;
+	
+	and (out[0], ~in[0], ~in[1], enable);
+	and (out[1], in[0], ~in[1], enable);
+	and (out[2], ~in[0], in[1], enable);
+	and (out[3], in[0], in[1], enable);
+	
+endmodule
+
+module decoder2_4_tb();
+	logic [1:0] in; logic enable; logic [3:0] out;
+	
+	decoder2_4 dut(.*);
+	
+	integer j;
+	initial begin
+		for(j=0; j<8; j++) begin
+			{enable, in} = j;
+			#10;
+		end
+	end
+endmodule

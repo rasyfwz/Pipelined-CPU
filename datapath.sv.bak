@@ -1,0 +1,13 @@
+module datapath(Reg2Loc, Uncondbranch, Branch, MemRead, MemtoReg, ALUOp, MemWrite, ALUSrc, RegWrite);
+	input logic Reg2Loc, Uncondbranch, Branch, MemRead, MemtoReg, MemWrite, ALUSrc, RegWrite;
+	input logic [2:0] ALUOp;
+	
+	mux2_1 regMux();
+	mux2_1 aluMux();
+	
+	instructmem instruction();
+	datamem data();
+	
+	regfile register();
+	
+	

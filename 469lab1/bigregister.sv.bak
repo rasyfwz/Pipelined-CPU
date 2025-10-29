@@ -1,0 +1,13 @@
+module bigregister(in, out, clk, enable);
+	input logic [31:0][63:0] in;
+	input logic clk, enable;
+	output logic [31:0][63:0] out;
+	
+	genvar i;
+	
+	generate
+		for(i=0; i<64; i++) begin : eachRegister
+			register64 register (.q(in[i]), .d(out[i]), .clk, .enable);
+		end
+	endgenerate
+	
