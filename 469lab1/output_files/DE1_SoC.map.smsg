@@ -1,2 +1,0 @@
-Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Warning (10030): Net "regout[30]" at registerfile.sv(6) has no driver or initial value, using a default initial value '0' File: C:/Users/stlp/Documents/Spring 25/EE469/469labs/469lab1/registerfile.sv Line: 6
