@@ -1,7 +1,0 @@
-module halfAdder(in, sum, cout);
-	input logic [1:0] in;
-	output logic out;
-	
-	xor x0(sum, in[1], in[0]);
-	and a0(cout, in[1], in[0]);
-	
